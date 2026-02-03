@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import './Modal.css';
 
 function Modal({ isOpen, onClose, onConfirm, title, message, contactName, children, size = 'medium' }) {
@@ -29,7 +30,7 @@ function Modal({ isOpen, onClose, onConfirm, title, message, contactName, childr
     }
   };
 
-  return (
+  const modalNode = (
     <div className="modal-overlay" onClick={handleOverlayClick}>
       <div className={`modal-content modal-${size}`} onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
@@ -61,6 +62,8 @@ function Modal({ isOpen, onClose, onConfirm, title, message, contactName, childr
       </div>
     </div>
   );
+
+  return createPortal(modalNode, document.body);
 }
 
 export default Modal;
